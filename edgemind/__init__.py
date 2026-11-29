@@ -6,7 +6,7 @@ from edgemind.client import EdgeMind, EdgeMindImage, init, generate, unload
 from edgemind.telemetry import get_hardware_specs
 from edgemind.model_manager import scan_models, find_hyper_sd_lora
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 __license__ = "MIT"
 
 __all__ = [
