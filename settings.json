@@ -1,10 +1,10 @@
 {
-    "model_path": "\\models\\dreamshaper_8.safetensors",
+    "model_path": null,
     "quality_preset": "photorealistic",
     "auto_enhance": true,
-    "negative_prompt": "",
+    "negative_prompt": "ugly, blurry, low quality, distorted, extra limbs, bad anatomy",
     "steps": 1,
-    "cfg_scale": 1,
+    "cfg_scale": 1.0,
     "sampler": "Euler",
     "seed": -1,
     "width": 512,

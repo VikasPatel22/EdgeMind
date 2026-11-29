@@ -62,11 +62,21 @@ def find_hyper_sd_lora(model_path=""):
                     candidate_path = os.path.join(model_dir, f)
                     if candidate_path not in candidates:
                         candidates.append(candidate_path)
-                
-    # 5. Local workspace fallback if explicit file exists
-    explicit_hyper = r"C:\Users\vikas\Desktop\Vikas Patel\Project Vorenthos-4\edgemind\models\Hyper-SD15-1step-lora.safetensors"
-    if os.path.exists(explicit_hyper) and explicit_hyper not in candidates:
-        candidates.append(explicit_hyper)
+
+    # 5. Common cross-platform LoRA directories
+    home_dir = os.path.expanduser("~")
+    common_lora_dirs = [
+        os.path.join(home_dir, "stable-diffusion-webui", "models", "Lora"),
+        os.path.join(home_dir, "ComfyUI", "models", "loras"),
+        os.path.join(home_dir, "Fooocus", "models", "loras"),
+    ]
+    for cld in common_lora_dirs:
+        if os.path.exists(cld):
+            for f in os.listdir(cld):
+                if f.endswith(".safetensors") and ("hyper" in f.lower() or "1step" in f.lower()):
+                    candidate_path = os.path.join(cld, f)
+                    if candidate_path not in candidates:
+                        candidates.append(candidate_path)
 
     return candidates[0] if candidates else None
 
@@ -134,17 +144,39 @@ def scan_models(models_dir):
         os.path.join(home_dir, "Fooocus", "models", "checkpoints"),
         os.path.join(home_dir, "ComfyUI", "models", "checkpoints"),
         os.path.join(home_dir, "models"),
-        # Windows default paths
-        "C:/stable-diffusion-webui/models/Stable-diffusion",
-        "C:/Fooocus/models/checkpoints",
-        "C:/ComfyUI/models/checkpoints",
-        "D:/stable-diffusion-webui/models/Stable-diffusion",
-        "D:/Fooocus/models/checkpoints",
-        "D:/ComfyUI/models/checkpoints",
-        # Linux /opt paths
-        "/opt/stable-diffusion-webui/models/Stable-diffusion",
-        "/opt/ComfyUI/models/checkpoints"
     ]
+
+    # Dynamically discover common checkpoint locations on Windows system drives
+    if os.name == "nt":
+        import string
+        from ctypes import windll
+        available_drives = []
+        try:
+            bitmask = windll.kernel32.GetLogicalDrives()
+            for letter in string.ascii_uppercase:
+                if bitmask & 1:
+                    available_drives.append(f"{letter}:")
+                bitmask >>= 1
+        except Exception:
+            available_drives = ["C:", "D:"]
+
+        for drv in available_drives:
+            common_search_paths.extend([
+                os.path.join(drv, os.sep, "stable-diffusion-webui", "models", "Stable-diffusion"),
+                os.path.join(drv, os.sep, "Fooocus", "models", "checkpoints"),
+                os.path.join(drv, os.sep, "ComfyUI", "models", "checkpoints"),
+                os.path.join(drv, os.sep, "AI_Models", "Checkpoints"),
+                os.path.join(drv, os.sep, "models"),
+            ])
+    else:
+        # Standard Linux / Unix installation paths
+        common_search_paths.extend([
+            "/opt/stable-diffusion-webui/models/Stable-diffusion",
+            "/opt/ComfyUI/models/checkpoints",
+            "/opt/models",
+            "/mnt/models"
+        ])
+
     for p in common_search_paths:
         if os.path.exists(p) and p not in scan_paths:
             scan_paths.append(p)

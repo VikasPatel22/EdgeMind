@@ -81,8 +81,11 @@ def get_active_model_path(models_dir=None):
     # 2. Configured model in settings
     settings = get_settings()
     configured_model = settings.get("model_path")
-    if configured_model and os.path.exists(configured_model):
-        return configured_model
+    if configured_model:
+        # Check absolute path or resolve relative to project root
+        resolved = configured_model if os.path.isabs(configured_model) else os.path.join(BASE_DIR, configured_model)
+        if os.path.exists(resolved):
+            return resolved
 
     # 3. Fast direct check in models_dir
     if models_dir is None:

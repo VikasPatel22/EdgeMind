@@ -67,8 +67,8 @@ EdgeMind automatically detects your hardware architecture and applies the most e
 ### 2. Clone the Repository
 
 ```bash
-git clone https://github.com/VikasPatel22/EdgeMind-AI-Studio.git
-cd EdgeMind-AI-Studio
+git clone https://github.com/VikasPatel22/EdgeMind.git
+cd EdgeMind
 ```
 
 ---
@@ -175,7 +175,7 @@ EdgeMind automatically detects models in common installation directories across 
 - `C:/stable-diffusion-webui/models/Stable-diffusion` (Windows)
 - `C:/Fooocus/models/checkpoints` (Windows)
 - `C:/ComfyUI/models/checkpoints` (Windows)
-- `D:/...` drive roots on Windows
+- Common WebUI, Fooocus, and ComfyUI checkpoint folders across system drives (Windows / Linux / macOS)
 
 ### Option C: Custom Models Path via Environment Variable
 Point EdgeMind to an existing models collection on any drive or directory:
