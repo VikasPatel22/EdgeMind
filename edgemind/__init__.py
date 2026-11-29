@@ -7,7 +7,6 @@ from edgemind.telemetry import get_hardware_specs
 from edgemind.model_manager import scan_models, find_hyper_sd_lora
 
 __version__ = "0.1.0"
-__author__ = "Vikas Patel"
 __license__ = "MIT"
 
 __all__ = [

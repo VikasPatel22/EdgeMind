@@ -66,6 +66,11 @@ pip install torch torchvision
 
 ### 2. Install EdgeMind
 
+#### From PyPI:
+```bash
+pip install edgemind-ai
+```
+
 #### From Source:
 ```bash
 git clone https://github.com/VikasPatel22/EdgeMind.git
